@@ -1,0 +1,118 @@
+import { SITE_CONFIG } from "@/config/site-config";
+
+/**
+ * Renders structured JSON-LD schema with a @graph array supporting
+ * WebSite, SoftwareApplication, FAQPage, Article, and BreadcrumbList.
+ */
+export default function JsonLd({
+  includeWebSite = false,
+  softwareApp = null,
+  faqs = null,
+  article = null,
+  breadcrumbs = null,
+  extraNodes = [],
+}) {
+  const graph = [];
+
+  if (includeWebSite) {
+    graph.push({
+      "@type": "WebSite",
+      "@id": `${SITE_CONFIG.url}/#website`,
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+      description: SITE_CONFIG.description,
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+      },
+    });
+  }
+
+  if (softwareApp) {
+    graph.push({
+      "@type": "SoftwareApplication",
+      name: softwareApp.name || SITE_CONFIG.name,
+      description: softwareApp.description || SITE_CONFIG.description,
+      url: softwareApp.url || SITE_CONFIG.url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any (Web Browser)",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      featureList: softwareApp.featureList || undefined,
+      dateModified: softwareApp.dateModified || SITE_CONFIG.lastUpdated,
+    });
+  }
+
+  if (Array.isArray(faqs) && faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  if (article) {
+    graph.push({
+      "@type": "Article",
+      headline: article.headline,
+      description: article.description,
+      url: article.url,
+      datePublished: article.datePublished || SITE_CONFIG.lastUpdated,
+      dateModified: article.dateModified || SITE_CONFIG.lastUpdated,
+      author: {
+        "@type": "Organization",
+        name: article.author || SITE_CONFIG.author,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+      },
+    });
+  }
+
+  if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.item.startsWith("http")
+          ? crumb.item
+          : `${SITE_CONFIG.url}${crumb.item}`,
+      })),
+    });
+  }
+
+  if (Array.isArray(extraNodes) && extraNodes.length > 0) {
+    graph.push(...extraNodes);
+  }
+
+  if (graph.length === 0) {
+    return null;
+  }
+
+  const payload = {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }}
+    />
+  );
+}
+

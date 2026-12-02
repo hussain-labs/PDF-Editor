@@ -1,26 +1,122 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Pearl Aqua — Primary Brand & Interactive Controls */
+  --color-pearl-aqua-50: #ebf9f8;
+  --color-pearl-aqua-100: #d8f3f2;
+  --color-pearl-aqua-200: #b0e8e5;
+  --color-pearl-aqua-300: #89dcd8;
+  --color-pearl-aqua-400: #62d0cb;
+  --color-pearl-aqua-500: #3bc4bd;
+  --color-pearl-aqua-600: #2f9d98;
+  --color-pearl-aqua-700: #237672;
+  --color-pearl-aqua-800: #174f4c;
+  --color-pearl-aqua-900: #0c2726;
+  --color-pearl-aqua-950: #081b1b;
+
+  /* Tea Green — Privacy, Security & Success States */
+  --color-tea-green-50: #f3faea;
+  --color-tea-green-100: #e7f5d6;
+  --color-tea-green-200: #cfecac;
+  --color-tea-green-300: #b7e283;
+  --color-tea-green-400: #9fd85a;
+  --color-tea-green-500: #87cf30;
+  --color-tea-green-600: #6ca527;
+  --color-tea-green-700: #517c1d;
+  --color-tea-green-800: #365313;
+  --color-tea-green-900: #1b290a;
+  --color-tea-green-950: #131d07;
+
+  /* Tangerine Dream — High-Contrast CTAs, Upload Zones & Highlights */
+  --color-tangerine-dream-50: #feeee7;
+  --color-tangerine-dream-100: #fcdecf;
+  --color-tangerine-dream-200: #f9bd9f;
+  --color-tangerine-dream-300: #f79c6e;
+  --color-tangerine-dream-400: #f47b3e;
+  --color-tangerine-dream-500: #f15a0e;
+  --color-tangerine-dream-600: #c1480b;
+  --color-tangerine-dream-700: #913608;
+  --color-tangerine-dream-800: #602406;
+  --color-tangerine-dream-900: #301203;
+  --color-tangerine-dream-950: #220d02;
+
+  /* Vintage Berry — AI Tools, Pro Badges & Special Accents */
+  --color-vintage-berry-50: #f8edf1;
+  --color-vintage-berry-100: #f1dae3;
+  --color-vintage-berry-200: #e3b5c7;
+  --color-vintage-berry-300: #d590aa;
+  --color-vintage-berry-400: #c76b8e;
+  --color-vintage-berry-500: #b94672;
+  --color-vintage-berry-600: #94385b;
+  --color-vintage-berry-700: #6f2a44;
+  --color-vintage-berry-800: #4a1c2e;
+  --color-vintage-berry-900: #250e17;
+  --color-vintage-berry-950: #1a0a10;
+
+  /* Midnight Violet — Deep Dark Surfaces & Rich Light-Mode Ink */
+  --color-midnight-violet-50: #f6eff2;
+  --color-midnight-violet-100: #eddee5;
+  --color-midnight-violet-200: #dabecc;
+  --color-midnight-violet-300: #c89db2;
+  --color-midnight-violet-400: #b67c98;
+  --color-midnight-violet-500: #a35c7e;
+  --color-midnight-violet-600: #834965;
+  --color-midnight-violet-700: #62374c;
+  --color-midnight-violet-800: #412533;
+  --color-midnight-violet-900: #211219;
+  --color-midnight-violet-950: #170d12;
+
+  /* Semantic Global Utilities */
+  --color-app: var(--surface-app);
+  --color-card: var(--surface-card);
+  --color-card-hover: var(--surface-card-hover);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-brand: var(--accent-brand);
+  --color-brand-hover: var(--accent-brand-hover);
+  --color-cta: var(--accent-cta);
+  --color-cta-hover: var(--accent-cta-hover);
+  --color-safe: var(--accent-safe);
+  --color-ai: var(--accent-ai);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface-app: var(--color-pearl-aqua-50);
+  --surface-card: #ffffff;
+  --surface-card-hover: var(--color-midnight-violet-50);
+  --border-line: var(--color-midnight-violet-200);
+  --text-ink: var(--color-midnight-violet-950);
+  --text-ink-muted: var(--color-midnight-violet-700);
+  --accent-brand: var(--color-pearl-aqua-600);
+  --accent-brand-hover: var(--color-pearl-aqua-700);
+  --accent-cta: var(--color-tangerine-dream-500);
+  --accent-cta-hover: var(--color-tangerine-dream-600);
+  --accent-safe: var(--color-tea-green-600);
+  --accent-ai: var(--color-vintage-berry-500);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --surface-app: var(--color-midnight-violet-950);
+  --surface-card: var(--color-midnight-violet-900);
+  --surface-card-hover: var(--color-midnight-violet-800);
+  --border-line: var(--color-midnight-violet-800);
+  --text-ink: var(--color-pearl-aqua-50);
+  --text-ink-muted: var(--color-midnight-violet-300);
+  --accent-brand: var(--color-pearl-aqua-400);
+  --accent-brand-hover: var(--color-pearl-aqua-300);
+  --accent-cta: var(--color-tangerine-dream-500);
+  --accent-cta-hover: var(--color-tangerine-dream-400);
+  --accent-safe: var(--color-tea-green-400);
+  --accent-ai: var(--color-vintage-berry-400);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--surface-app);
+    color: var(--text-ink);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
