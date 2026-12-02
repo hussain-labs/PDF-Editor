@@ -180,6 +180,11 @@ async function BlogPostContent({ params }) {
         </div>
       )}
 
+      {/* Top Leaderboard Ad Slot */}
+      <div className="mb-10">
+        <AdSlot slot="top" format="leaderboard" />
+      </div>
+
       {/* Article Sections */}
       <div className="space-y-10">
         {post.sections.map((section, idx) => (
@@ -222,7 +227,7 @@ async function BlogPostContent({ params }) {
 
             {idx === midpointIndex - 1 && (
               <div className="py-2">
-                <AdSlot format="horizontal" />
+                <AdSlot slot="mid" format="rectangle" />
               </div>
             )}
           </div>
@@ -258,6 +263,11 @@ async function BlogPostContent({ params }) {
           </div>
         </section>
       )}
+
+      {/* Bottom Native Ad Slot */}
+      <div className="mt-12">
+        <AdSlot slot="bottom" format="native" />
+      </div>
 
       {/* Related Guides */}
       <section aria-labelledby="related-guides-heading" className="mt-14">

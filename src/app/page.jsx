@@ -82,9 +82,9 @@ export default function HomePage() {
       {/* Filterable Tools Grid */}
       <ToolHubGrid tools={TOOLS_REGISTRY} />
 
-      {/* CLS-Safe Ad Slot */}
+      {/* CLS-Safe Top Leaderboard Ad Slot */}
       <div className="my-8">
-        <AdSlot format="horizontal" />
+        <AdSlot slot="top" format="leaderboard" />
       </div>
 
       {/* Comparison Table */}
@@ -156,6 +156,11 @@ export default function HomePage() {
           </table>
         </div>
       </section>
+
+      {/* CLS-Safe Mid Rectangle Ad Slot */}
+      <div className="my-8">
+        <AdSlot slot="mid" format="rectangle" />
+      </div>
 
       {/* Latest PDF Guides & Tutorials */}
       <section aria-labelledby="latest-guides-heading" className="py-10">

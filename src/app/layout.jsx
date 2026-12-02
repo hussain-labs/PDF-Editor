@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@/config/site-config";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import GlobalAdScripts from "@/components/ads/GlobalAdScripts";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
             crossOrigin="anonymous"
           />
         ) : null}
+        <GlobalAdScripts />
         <ThemeProvider>
           <Navbar />
           <main className="min-h-screen bg-app text-ink">{children}</main>

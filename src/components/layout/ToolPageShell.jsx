@@ -73,9 +73,9 @@ export default function ToolPageShell({ tool, children }) {
         {children}
       </section>
 
-      {/* CLS-Safe Horizontal Ad Slot */}
+      {/* CLS-Safe Top Leaderboard Ad Slot */}
       <div className="mb-12">
-        <AdSlot format="horizontal" />
+        <AdSlot slot="top" format="leaderboard" />
       </div>
 
       {/* How to Use Section */}
@@ -103,6 +103,11 @@ export default function ToolPageShell({ tool, children }) {
           ))}
         </ol>
       </section>
+
+      {/* CLS-Safe Mid Rectangle Ad Slot */}
+      <div className="mb-12">
+        <AdSlot slot="mid" format="rectangle" />
+      </div>
 
       {/* Privacy Explanation Section */}
       <section
@@ -182,6 +187,11 @@ export default function ToolPageShell({ tool, children }) {
           ))}
         </div>
       </section>
+
+      {/* CLS-Safe Bottom Native Ad Slot */}
+      <div className="mb-12">
+        <AdSlot slot="bottom" format="native" />
+      </div>
 
       {/* Related Tools Grid */}
       {relatedTools.length > 0 && (

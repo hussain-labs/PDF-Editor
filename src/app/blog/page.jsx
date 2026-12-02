@@ -33,7 +33,7 @@ export default function BlogPage() {
       <BlogDirectoryGrid posts={BLOG_POSTS} />
 
       <div className="mt-12">
-        <AdSlot format="horizontal" />
+        <AdSlot slot="bottom" format="leaderboard" />
       </div>
     </div>
   );
