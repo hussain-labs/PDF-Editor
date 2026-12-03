@@ -1,5 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
+let adQueue = Promise.resolve();
+
 const SLOT_KEYS = {
   top: process.env.NEXT_PUBLIC_AD_KEY_TOP,
   mid: process.env.NEXT_PUBLIC_AD_KEY_MID,
@@ -30,48 +34,87 @@ export default function AdSlot({
   format = "leaderboard",
   label = "Advertisement",
 }) {
+  const containerRef = useRef(null);
+
   const adNetwork = process.env.NEXT_PUBLIC_AD_NETWORK;
   const scriptHost = process.env.NEXT_PUBLIC_AD_SCRIPT_HOST;
   const zoneKey = SLOT_KEYS[slot];
   const { width, height, minHeightClass } =
     FORMAT_CONFIG[format] || FORMAT_CONFIG.leaderboard;
 
-  if (adNetwork === "banner" && scriptHost && zoneKey) {
-    const srcDoc = `<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <style>
-      html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
-    </style>
-  </head>
-  <body>
-    <script type="text/javascript">
-      atOptions = {
-        'key': '${zoneKey}',
-        'format': 'iframe',
-        'height': ${height},
-        'width': ${width},
-        'params': {}
-      };
-    </script>
-    <script type="text/javascript" src="https://${scriptHost}/${zoneKey}/invoke.js"></script>
-  </body>
-</html>`;
+  const isBannerEnabled = Boolean(
+    adNetwork === "banner" && scriptHost && zoneKey
+  );
 
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!isBannerEnabled || !container) return;
+
+    let cancelled = false;
+
+    adQueue = adQueue.then(
+      () =>
+        new Promise((resolve) => {
+          if (cancelled || !containerRef.current) {
+            resolve();
+            return;
+          }
+
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safetyTimer);
+            resolve();
+          };
+
+          const safetyTimer = setTimeout(finish, 4000);
+
+          const target = containerRef.current;
+          target.innerHTML = "";
+
+          window.atOptions = {
+            key: zoneKey,
+            format: "iframe",
+            height,
+            width,
+            params: {},
+          };
+
+          const cleanHost = scriptHost
+            .replace(/^https?:\/\//, "")
+            .replace(/\/$/, "");
+
+          const script = document.createElement("script");
+          script.setAttribute("data-cfasync", "false");
+          script.async = true;
+          script.src = `https://${cleanHost}/${zoneKey}`;
+          script.onload = finish;
+          script.onerror = finish;
+
+          target.appendChild(script);
+        })
+    );
+
+    return () => {
+      cancelled = true;
+      container.innerHTML = "";
+    };
+  }, [isBannerEnabled, scriptHost, zoneKey, width, height]);
+
+  if (isBannerEnabled) {
     return (
       <aside
         aria-label={label}
-        className={`${minHeightClass} flex w-full items-center justify-center overflow-hidden`}
+        className={`${minHeightClass} my-6 flex w-full flex-col items-center justify-center overflow-hidden`}
       >
-        <iframe
-          title={label}
-          srcDoc={srcDoc}
-          width={width}
-          height={height}
-          scrolling="no"
-          frameBorder="0"
-          className="max-w-full overflow-hidden border-0"
+        <span className="mb-1 text-[11px] uppercase tracking-wider text-ink-muted">
+          {label}
+        </span>
+        <div
+          ref={containerRef}
+          style={{ width, minHeight: height }}
+          className="flex max-w-full items-center justify-center overflow-hidden rounded-xl bg-card/50"
         />
       </aside>
     );
